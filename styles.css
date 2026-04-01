@@ -1,0 +1,121 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --border: #334155;
+  --accent: #38bdf8;
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #0b1122, #0f172a);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+}
+
+.card {
+  width: min(96vw, 900px);
+  max-width: 960px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  justify-content: center;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+  color: #0f172a;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  transition: 0.2s all;
+}
+
+button:hover,
+input:hover,
+textarea:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+input {
+  width: 100%;
+  max-width: 400px;
+  margin: 0.5rem 0;
+  padding: 0.7rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 320px;
+  resize: vertical;
+  border: 1px solid #334155;
+  background: #020617;
+  color: #e2e8f0;
+  padding: 0.8rem;
+  margin-top: 0.55rem;
+  border-radius: 0.65rem;
+}
+
+video,
+canvas {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: #000;
+  max-height: 60vh;
+}
+
+canvas {
+  background: #020617;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.45);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #334155;
+  margin: 1rem 0;
+}
+

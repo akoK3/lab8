@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selfie</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="card">
+    <h1>Take a Selfie and Save</h1>
+<video id="videoElement" autoplay></video>
+<br>
+<button id="captureButton">Save Selfie</button>
+  </section>
+
+<script>
+  const videoElement = document.getElementById('videoElement');
+
+  // Start webcam
+  navigator.mediaDevices
+    .getUserMedia({ video: true, audio: false })
+    .then(stream => videoElement.srcObject = stream);
+
+  // Capture and save image
+  document.getElementById('captureButton').addEventListener('click', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 300;
+
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+
+    const link = document.createElement('a');
+    link.download = 'selfie.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+</script>
+
+</body>
+</html>
